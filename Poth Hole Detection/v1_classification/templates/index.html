@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pothole Detection AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .upload-box {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            margin: 30px auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+        }
+
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result-box {
+            margin-top: 30px;
+        }
+
+        .result-text {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .confidence {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .image-preview {
+            margin-top: 20px;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .heatmap-title {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚧 AI Pothole Detection System</h1>
+        <p>Upload a road image and let AI detect potholes</p>
+
+        <div class="upload-box">
+            <form action="/predict" method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+                <input type="file" name="file" required>
+                <br>
+                <button type="submit">Predict</button>
+            </form>
+            <div class="loading" id="loadingText">Analyzing Image...</div>
+        </div>
+
+        {% if prediction %}
+        <div class="result-box">
+            <div class="result-text">
+                Prediction: {{ prediction }}
+            </div>
+            <div class="confidence">
+                Confidence: {{ confidence }}%
+            </div>
+
+            <div class="image-preview">
+                <h3>Uploaded Image</h3>
+                <img src="{{ uploaded_image }}">
+            </div>
+
+            {% if heatmap_image %}
+            <div class="heatmap-title">
+                🔥 Grad-CAM Heatmap (Model Focus Area)
+            </div>
+            <img src="{{ heatmap_image }}">
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Built with ❤️ using Flask & Deep Learning
+        </div>
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loadingText").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
